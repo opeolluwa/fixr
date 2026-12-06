@@ -2,9 +2,17 @@
 // Created by URANIUM on 06/12/2026.
 //
 
-#include "state.h"
+#include "../include/State.h"
 
-namespace fixr {
-    namespace state {
-    } // state
-} // fixr
+#include "Dictionary.h"
+
+#include <string>
+#include <string_view>
+
+using fixr::Dictionary;
+using fixr::state::State;
+
+namespace fixr::state {
+State::State(const Dictionary& dictionary, const std::string_view player)
+    : dictionary(dictionary), player(player) {};
+}

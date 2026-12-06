@@ -4,10 +4,18 @@
 
 #ifndef FIXR_STATE_H
 #define FIXR_STATE_H
+#include "Dictionary.h"
+
+#include <string>
 
 namespace fixr::state {
-    class state {
-    };
-} // fixr
+class State {
+    Dictionary dictionary;
+    std::string player;
 
-#endif //FIXR_STATE_H
+public:
+    State(const Dictionary& dictionary, const std::string_view player);
+};
+} // namespace fixr::state
+
+#endif // FIXR_STATE_H
