@@ -3,4 +3,4 @@ project(fixr)
 
 set(CMAKE_CXX_STANDARD 20)
 
-add_executable(fixr main.cpp)
+add_executable(fixr src/main.cpp)
