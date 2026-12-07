@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 4.3)
-project(fixr LANGUAGES C CXX)
+project(scrabble LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -26,7 +26,9 @@ add_executable(${PROJECT_NAME}
         src/Dictionary.cpp
         src/error.cpp
         src/state.cpp
-        include/state.h)
+        src/Database.cpp
+
+)
 
 target_include_directories(${PROJECT_NAME} PRIVATE
         ${CMAKE_SOURCE_DIR}/external/raylib

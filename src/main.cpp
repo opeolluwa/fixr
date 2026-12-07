@@ -7,14 +7,14 @@
 #include "Dictionary.h"
 #include "State.h"
 #include "cyber_style.h"
-#include "fixr.h"
+#include "scrabble.h"
 
 #include <iostream>
 #include <ostream>
 
-using fixr::Dictionary;
-using fixr::Word;
-using fixr::state::State;
+using scrabble::Dictionary;
+using scrabble::Word;
+using scrabble::state::State;
 
 int main() {
     InitWindow(1000, 700, WINDOW_TITLE);
@@ -32,7 +32,7 @@ int main() {
     // init the state
     State application_state(dictionary, "alex");
     auto next_word = dictionary.fetch_random_word();
-    Word word{next_word.has_value() ? next_word.value() : Word::empty()};
+    // Word word{next_word.has_value() ? next_word.value() : Word::empty()};
 
     while (!WindowShouldClose()) {
         BeginDrawing();

@@ -2,27 +2,35 @@
 // Created by URANIUM on 06/12/2026.
 //
 
-#ifndef FIXR_WORD_H
-#define FIXR_WORD_H
+#ifndef SCRABBLE_WORD_H
+#define SCRABBLE_WORD_H
+#include <random>
 #include <string>
 #include <string_view>
 
-namespace fixr {
+namespace scrabble {
+struct ScrambledWord {
+    std::string word;
+    std::string definition;
+    std::string scrambled;
+};
+
 class Word {
     std::string word;
     std::string definition;
+    mutable std::mt19937 engine{std::random_device{}()};
 
-    std::string_view scramble_word() const;
+    std::string scramble_word() const;
 
 public:
-    std::string get_definition() const;
+    const std::string& get_definition() const;
 
-    std::string_view load_scrambled() const;
+    ScrambledWord load_scrambled() const;
 
     Word(std::string_view word, std::string_view definition);
 
     static Word empty();
 };
-} // namespace fixr
+} // namespace scrabble
 
-#endif // FIXR_WORD_H
+#endif // SCRABBLE_WORD_H

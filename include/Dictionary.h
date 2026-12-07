@@ -2,8 +2,8 @@
 // Created by URANIUM on 06/12/2026.
 //
 
-#ifndef FIXR_DICTIONARY_H
-#define FIXR_DICTIONARY_H
+#ifndef SCRABBLE_DICTIONARY_H
+#define SCRABBLE_DICTIONARY_H
 
 #include "Word.h"
 #include "error.h"
@@ -13,7 +13,7 @@
 #include <random>
 #include <vector>
 
-namespace fixr {
+namespace scrabble {
 class Dictionary {
     std::vector<Word> dictionary;
     mutable std::mt19937 engine{std::random_device{}()};
@@ -21,8 +21,8 @@ class Dictionary {
 public:
     std::optional<Word> fetch_random_word() const;
 
-    std::expected<void, fixr::error::WordExtractError> load_words();
+    std::expected<void, scrabble::error::WordExtractError> load_words();
 };
-} // namespace fixr
+} // namespace scrabble
 
-#endif // FIXR_DICTIONARY_H
+#endif // SCRABBLE_DICTIONARY_H

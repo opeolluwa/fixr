@@ -2,13 +2,13 @@
 // Created by URANIUM on 06/12/2026.
 //
 
-#ifndef FIXR_STATE_H
-#define FIXR_STATE_H
+#ifndef SCRABBLE_STATE_H
+#define SCRABBLE_STATE_H
 #include "Dictionary.h"
 
 #include <string>
 
-namespace fixr::state {
+namespace scrabble::state {
 class State {
     Dictionary dictionary;
     std::string player;
@@ -16,6 +16,6 @@ class State {
 public:
     State(const Dictionary& dictionary, const std::string_view player);
 };
-} // namespace fixr::state
+} // namespace scrabble::state
 
-#endif // FIXR_STATE_H
+#endif // SCRABBLE_STATE_H

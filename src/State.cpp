@@ -9,10 +9,10 @@
 #include <string>
 #include <string_view>
 
-using fixr::Dictionary;
-using fixr::state::State;
+using scrabble::Dictionary;
+using scrabble::state::State;
 
-namespace fixr::state {
+namespace scrabble::state {
 State::State(const Dictionary& dictionary, const std::string_view player)
     : dictionary(dictionary), player(player) {};
 }

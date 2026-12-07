@@ -5,17 +5,17 @@
 #include "../include/Dictionary.h"
 
 #include "../include/Word.h"
-#include "../include/fixr.h"
+#include "../include/scrabble.h"
 
 #include <exception>
 #include <expected>
 #include <fstream>
 #include <nlohmann/json.hpp>
 
-using fixr::error::WordExtractError;
 using nlohmann::json;
+using scrabble::error::WordExtractError;
 
-namespace fixr {
+namespace scrabble {
 std::expected<void, WordExtractError> Dictionary::load_words() {
     std::ifstream data_source(DATA_SOURCE);
     if (!data_source)
@@ -44,4 +44,4 @@ std::optional<Word> Dictionary::fetch_random_word() const {
     std::uniform_int_distribution<std::size_t> dist(0, this->dictionary.size() - 1);
     return this->dictionary[dist(this->engine)];
 }
-} // namespace fixr
+} // namespace scrabble

@@ -4,15 +4,34 @@
 
 #include "../include/Word.h"
 
-namespace fixr {
+#include <algorithm>
+
+namespace scrabble {
 Word::Word(const std::string_view word, const std::string_view definition)
     : word(word), definition(definition) {}
 
-std::string Word::get_definition() const {
+const std::string& Word::get_definition() const {
     return definition;
 }
 
-static Word empty() {
-    return Word("", "");
+std::string Word::scramble_word() const {
+    std::string scrambled = word;
+    if (scrambled.size() < 2)
+        return scrambled;
+
+    for (int attempt = 0; attempt < 10; ++attempt) {
+        std::shuffle(scrambled.begin(), scrambled.end(), engine);
+        if (scrambled != word)
+            break;
+    }
+    return scrambled;
 }
-} // namespace fixr
+
+ScrambledWord Word::load_scrambled() const {
+    return ScrambledWord{word, definition, scramble_word()};
+}
+
+Word Word::empty() {
+    return Word({}, {});
+}
+} // namespace scrabble
