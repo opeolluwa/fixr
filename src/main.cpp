@@ -7,7 +7,7 @@
 #include "Dictionary.h"
 #include "State.h"
 #include "cyber_style.h"
-#include "scrabble.h"
+#include "Scrabble.h"
 
 #include <iostream>
 #include <ostream>
@@ -30,7 +30,8 @@ int main() {
     GuiLoadStyleCyber();
 
     // init the state
-    State application_state(dictionary, "alex");
+    Database database{"application.db"};
+    State application_state(dictionary, "alex", database);
     auto next_word = dictionary.fetch_random_word();
     // Word word{next_word.has_value() ? next_word.value() : Word::empty()};
 

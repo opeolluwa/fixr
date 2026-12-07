@@ -6,6 +6,7 @@
 
 #include <algorithm>
 
+
 namespace scrabble {
 Word::Word(const std::string_view word, const std::string_view definition)
     : word(word), definition(definition) {}

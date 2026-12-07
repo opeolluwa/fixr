@@ -6,7 +6,7 @@
 #define SCRABBLE_DICTIONARY_H
 
 #include "Word.h"
-#include "error.h"
+#include "Error.h"
 
 #include <expected>
 #include <optional>

@@ -10,7 +10,8 @@
 
 namespace scrabble::error {
 ApplicationError::ApplicationError(const std::string_view src, const std::string_view msg)
-    : source(src), message(msg) {}
+    : runtime_error(msg.data()), source(src), message(msg) {
+}
 
 void ApplicationError::display() {
     auto error_message = std::format("{} occurred due to {}", this->source, this->message);

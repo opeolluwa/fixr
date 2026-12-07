@@ -8,14 +8,18 @@
 
 #include <string>
 
-namespace scrabble::state {
-class State {
-    Dictionary dictionary;
-    std::string player;
+#include "Database.h"
+using scrabble::database::Database;
 
-public:
-    State(const Dictionary& dictionary, const std::string_view player);
-};
+namespace scrabble::state {
+    class State {
+        Dictionary dictionary;
+        std::string player;
+        Database database;
+
+    public:
+        State(Dictionary dictionary, std::string_view player, const Database &database);
+    };
 } // namespace scrabble::state
 
 #endif // SCRABBLE_STATE_H
