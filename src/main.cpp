@@ -21,19 +21,22 @@ int main() {
     SetTargetFPS(60);
 
     Dictionary dictionary{};
+    Database database{"application.db"};
+
+
     try {
         dictionary.load_words();
     } catch (std::exception& e) {
         std::cerr << e.what() << std::endl;
     }
+
     // Load Cyber Style
     GuiLoadStyleCyber();
 
     // init the state
-    Database database{"application.db"};
     State application_state(dictionary, "alex", database);
     auto next_word = dictionary.fetch_random_word();
-    // Word word{next_word.has_value() ? next_word.value() : Word::empty()};
+    Word word{next_word.has_value() ? next_word.value() : Word::empty()};
 
     while (!WindowShouldClose()) {
         BeginDrawing();
