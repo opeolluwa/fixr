@@ -23,10 +23,6 @@ public:
 
     void open_database();
 
-    ~Database();
-
-    Database(const Database&) = delete;
-
     Database& operator=(const Database&) = delete;
 
     std::optional<Player> find_player(std::string_view identifier) const;

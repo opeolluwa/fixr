@@ -8,11 +8,16 @@
 
 #include <string>
 #include <string_view>
+#include <utility>
+
+#include "Database.h"
 
 using scrabble::Dictionary;
 using scrabble::state::State;
+using scrabble::database::Database;
 
 namespace scrabble::state {
-State::State(const Dictionary& dictionary, const std::string_view player)
-    : dictionary(dictionary), player(player) {};
+    State::State(Dictionary dictionary, const std::string_view player, const Database &database)
+        : dictionary(std::move(dictionary)), player(player), database(database) {
+    };
 }
