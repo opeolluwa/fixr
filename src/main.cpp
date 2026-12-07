@@ -32,7 +32,7 @@ int main() {
     // init the state
     State application_state(dictionary, "alex");
     auto next_word = dictionary.fetch_random_word();
-    // Word word{next_word.has_value() ? next_word.value() : Word::empty()};
+    Word word{next_word.has_value() ? next_word.value() : Word::empty()};
 
     while (!WindowShouldClose()) {
         BeginDrawing();
