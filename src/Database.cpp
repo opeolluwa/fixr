@@ -133,4 +133,78 @@ Database::Database(const std::string_view& path) {
 
     run_migrations();
 }
+
+std::optional<Player> Database::find_player(const std::string_view identifier) const {
+    sqlite3_stmt* statement = nullptr;
+
+    const int result = sqlite3_prepare_v2(DB, "SELECT name FROM players WHERE id = ? LIMIT 1;", -1,
+                                          &statement, nullptr);
+
+    if (result != SQLITE_OK) {
+        throw error::DatabaseError(sqlite3_errmsg(DB));
+    }
+
+    sqlite3_bind_text(statement, 1, identifier.data(), static_cast<int>(identifier.size()),
+                      SQLITE_TRANSIENT);
+
+    std::optional<Player> player{};
+
+    const int status = sqlite3_step(statement);
+
+    if (status == SQLITE_ROW) {
+        const auto* name = reinterpret_cast<const char*>(sqlite3_column_text(statement, 0));
+
+        if (name) {
+            player = Player{.name = name};
+        }
+    }
+
+    std::string error_message{};
+
+    if (status != SQLITE_ROW && status != SQLITE_DONE) {
+        error_message = sqlite3_errmsg(DB);
+    }
+
+    sqlite3_finalize(statement);
+
+    if (!error_message.empty()) {
+        throw error::DatabaseError(error_message);
+    }
+
+    return player;
+}
+
+Player Database::create_player(const std::string_view identifier, const std::string_view name) {
+    sqlite3_stmt* statement = nullptr;
+
+    const int result = sqlite3_prepare_v2(
+        DB,
+        "INSERT INTO players (id, name) VALUES (?, ?) "
+        "ON CONFLICT(id) DO UPDATE SET name = excluded.name, updated_at = CURRENT_TIMESTAMP;",
+        -1, &statement, nullptr);
+
+    if (result != SQLITE_OK) {
+        throw error::DatabaseError(sqlite3_errmsg(DB));
+    }
+
+    sqlite3_bind_text(statement, 1, identifier.data(), static_cast<int>(identifier.size()),
+                      SQLITE_TRANSIENT);
+    sqlite3_bind_text(statement, 2, name.data(), static_cast<int>(name.size()), SQLITE_TRANSIENT);
+
+    const int status = sqlite3_step(statement);
+
+    std::string error_message{};
+
+    if (status != SQLITE_DONE) {
+        error_message = sqlite3_errmsg(DB);
+    }
+
+    sqlite3_finalize(statement);
+
+    if (!error_message.empty()) {
+        throw error::DatabaseError(error_message);
+    }
+
+    return Player{.name = std::string(name)};
+}
 } // namespace scrabble::database
