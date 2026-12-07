@@ -27,7 +27,8 @@ add_executable(${PROJECT_NAME}
         src/error.cpp
         src/state.cpp
         src/Database.cpp
-
+        src/migrations/Migration.cpp
+        src/migrations/v001CreateTables.cpp
 )
 
 target_include_directories(${PROJECT_NAME} PRIVATE
@@ -43,7 +44,10 @@ add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
         $<TARGET_FILE_DIR:${PROJECT_NAME}>/data
 )
 
+find_package(SQLite3 REQUIRED)
+
 target_link_libraries(${PROJECT_NAME} PRIVATE
         raylib
         nlohmann_json
+        SQLite3::SQLite3
 )
